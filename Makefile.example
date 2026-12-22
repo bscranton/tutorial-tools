@@ -5,8 +5,8 @@ TARGET  = game
 SRCS    = main.c
 OBJS    = $(SRCS:.c=.o)
 
-CFLAGS  = -std=c99 -O2 -Wall -Wextra `pkg-config --cflags sdl3`
-LDLIBS  = `pkg-config --libs sdl3` -lm
+CFLAGS  = -std=c99 -O2 -Wall -Wextra
+LDLIBS  = 
 
 $(TARGET): $(OBJS)
 	$(CC) $(LDFLAGS) -o $@ $(OBJS) $(LDLIBS)

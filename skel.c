@@ -1,7 +1,8 @@
-#include <SDL3/SDL.h>
-#include <SDL3/SDL_main.h>
+#include <stdio.h>
 
 int main(int argc, char *argv[]) {
-    SDL_Log("Do something here...\n");
+    for (int i = 0; i < argc; i++) {
+        printf("%s%s", argv[i], (i + 1 < argc) ? " " : "\n");
+    }
     return 0;
 }
