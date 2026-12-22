@@ -1,15 +1,14 @@
-This is a project to kill time when I'm in early because of public transit
-schedules or while riding the train to or from home in Jerseyville.
-
-I am roughly following the tutorials at:
-https://lazyfoo.net/tutorials/SDL3/index.php
-
-I say roughly because he uses C++ and SDL_whatever libraries in an IDE like
-Visual Studio on Windows and VS Code on Linux. I am translating these concepts
-to C, Makefiles and std_whatever.h wherever possible.
-
+## Quickstart
 To start a new tutorial run:
 > ./project.sh proj_name
 
 To start a new tutorial on a copy of a previous:
 > ./project.sh proj_name -c previous_name
+
+## Details
+When you create a new project you'll get a basic Makefile, a makefile
+suitable for w64devkit mingw, and a basic C skeleton in projectname.c.
+Copying a project will change the name of the skeleton file to whatever
+the new project's name is and will update the Makefiles accordingly.
+This is all just convenience for when I'm working through tutorial-style
+projects or when I'm learning new APIs.
