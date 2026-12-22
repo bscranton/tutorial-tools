@@ -1,0 +1,24 @@
+CC      := gcc
+TARGET  := game.exe
+SRCS    := main.c
+OBJS    := $(SRCS:.c=.o)
+
+SDL_DIR := C:/deps/SDL3/x86_64-w64-mingw32
+
+CFLAGS  := -std=c99 -O2 -Wall -Wextra -I$(SDL_DIR)/include
+LDFLAGS := -L$(SDL_DIR)/lib -static-libgcc -mwindows
+
+# Force static linking for SDL3, then revert to dynamic for Windows system DLLs
+LDLIBS  := -Wl,-Bstatic -lwinpthread -Wl,-Bdynamic -lSDL3 \
+		   -luser32 -lgdi32 -lwinmm -limm32 -lole32 -loleaut32 \
+		   -lshell32 -lsetupapi -lversion -luuid -ladvapi32
+
+$(TARGET): $(OBJS)
+	$(CC) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+clean:
+	rm -f $(OBJS) $(TARGET)
+

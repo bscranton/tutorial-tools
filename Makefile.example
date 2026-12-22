@@ -1,0 +1,18 @@
+.POSIX:
+
+CC      = cc
+TARGET  = game
+SRCS    = main.c
+OBJS    = $(SRCS:.c=.o)
+
+CFLAGS  = -std=c99 -O2 -Wall -Wextra `pkg-config --cflags sdl3`
+LDLIBS  = `pkg-config --libs sdl3` -lm
+
+$(TARGET): $(OBJS)
+	$(CC) $(LDFLAGS) -o $@ $(OBJS) $(LDLIBS)
+
+.c.o:
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+clean:
+	rm -f $(OBJS) $(TARGET)
